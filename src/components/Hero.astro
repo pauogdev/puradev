@@ -1,0 +1,17 @@
+
+---
+import HeroVariant from './HeroVariant.tsx';
+---
+
+<section class="hero-wrapper">
+    <HeroVariant client:load />
+</section>
+
+<style>
+    .hero-wrapper {
+        position: relative;
+        width: 100%;
+        min-height: 90vh;
+        z-index: 1;
+    }
+</style>

@@ -1,0 +1,77 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Hero from "../components/Hero.astro";
+
+interface Props {
+    title: string;
+    description?: string;
+    keywords?: string;
+    image?: string;
+}
+
+const {
+    title,
+    description = "Migraciones de versiones Java, APIs en Go/Spring y apps Android que mejoran rendimiento y mantenibilidad sin downtime.",
+    keywords = "migración Java, actualización Java, APIs Go, APIs Spring, migración Android Kotlin, consultoría software, modernización de sistemas legacy",
+    image = "/og-image.jpg",
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL(image, Astro.site);
+---
+
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="generator" content={Astro.generator} />
+        <meta name="description" content={description} />
+        <meta name="keywords" content={keywords} />
+        <meta name="author" content="Pau Ortega (pauog.dev)" />
+        <link rel="canonical" href={canonicalURL} />
+
+        <!-- Favicon -->
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" />
+
+        <!-- SEO / Open Graph -->
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonicalURL} />
+        <meta property="og:image" content={ogImageURL} />
+        <meta property="og:locale" content="es_ES" />
+        <meta property="og:site_name" content="Pura Dev" />
+
+        <!-- Twitter Card -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogImageURL} />
+
+        <!-- Plausible Analytics -->
+        <script is:inline>
+            window.plausible = window.plausible || function () {
+                (window.plausible.q = window.plausible.q || []).push(arguments);
+            };
+        </script>
+        <script defer data-domain="pauog.dev" src="https://plausible.io/js/script.js"></script>
+
+        <title>{title}</title>
+    </head>
+    <body>
+        <!-- Evita el parpadeo de tema: aplica el modo guardado antes de pintar el resto -->
+        <script is:inline>
+            if (localStorage.getItem("puradev-theme") === "dark") {
+                document.body.classList.add("dark-mode");
+            }
+        </script>
+        <Header />
+        <Hero />
+        <slot />
+        <Footer />
+    </body>
+</html>

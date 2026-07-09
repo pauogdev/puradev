@@ -1,0 +1,182 @@
+---
+---
+
+<div class="nav-island">
+	<nav>
+		<div class="logo">
+			<a href="#"><span class="logo-name">Pura Dev</span></a>
+			<span class="logo-tagline">una creación de pauog.dev</span>
+		</div>
+		<div class="nav-links">
+			<a href="#casos">Casos</a>
+			<a href="#demos">Demos</a>
+			<a href="#servicios">Servicios</a>
+			<a href="#contenido">Contenido</a>
+			<a href="#sobre-mi">Sobre mí</a>
+			<a href="#contacto">Contacto</a>
+			<button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema">
+				<svg class="icon icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+				</svg>
+				<svg class="icon icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<circle cx="12" cy="12" r="4"></circle>
+					<line x1="12" y1="2" x2="12" y2="4"></line>
+					<line x1="12" y1="20" x2="12" y2="22"></line>
+					<line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+					<line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+					<line x1="2" y1="12" x2="4" y2="12"></line>
+					<line x1="20" y1="12" x2="22" y2="12"></line>
+					<line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+					<line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+				</svg>
+			</button>
+		</div>
+	</nav>
+</div>
+
+<script>
+	import { initThemeToggle, initStickyHeader } from "../scripts/theme.js";
+	import { initActiveLinks } from "../scripts/nav.js";
+
+	initThemeToggle();
+	initStickyHeader();
+	initActiveLinks();
+</script>
+
+<style>
+	.nav-island {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 100;
+		padding: 20px 5% 0;
+		transition: padding 0.3s ease;
+	}
+
+	.nav-island.is-stuck {
+		padding-top: 0;
+	}
+
+	nav {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: clamp(32px, 8vw, 120px);
+		width: min(90%, 1100px);
+		margin: 0 auto;
+		padding: 14px clamp(16px, 3vw, 28px);
+		background: var(--nav-bg);
+		backdrop-filter: blur(8px);
+		border: 1.5px solid var(--silver);
+		border-radius: 20px;
+		box-shadow: 0 2px 10px rgba(20, 32, 43, 0.06);
+		transition: border-radius 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+	}
+
+	.nav-island.is-stuck nav {
+		border-radius: 0 0 18px 18px;
+		border-top: none;
+		box-shadow: 0 6px 20px rgba(20, 32, 43, 0.14);
+	}
+
+	.logo {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		line-height: 1.1;
+	}
+
+	.logo-name {
+		font-size: 1.15em;
+		color: var(--accent);
+		font-weight: 800;
+	}
+
+	body.dark-mode .logo-name {
+		color: var(--accent-alt);
+	}
+
+	.logo-tagline {
+		font-size: 0.55em;
+		color: var(--muted);
+		font-weight: 400;
+	}
+
+	.nav-links {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: clamp(10px, 1.6vw, 22px);
+	}
+
+	.nav-links a {
+		color: var(--nav-color);
+		text-decoration: none;
+		font-size: clamp(0.85em, 0.75em + 0.4vw, 1.2em);
+		white-space: nowrap;
+		font-family: "Fira Sans", sans-serif;
+		font-weight: 400;
+		transition: color 0.2s ease, font-weight 0.2s ease;
+	}
+
+	.nav-links a:hover {
+		color: var(--nav-color);
+	}
+
+	.nav-links a.active {
+		color: var(--nav-color);
+		font-weight: 700;
+	}
+
+	.theme-toggle {
+		cursor: pointer;
+		background: var(--card);
+		color: var(--text);
+		border: 1.5px solid var(--border);
+		border-radius: 50%;
+		width: 40px;
+		height: 40px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		margin-left: clamp(16px, 2.5vw, 36px);
+		transition: transform 0.35s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+	}
+
+	.theme-toggle .icon {
+		display: none;
+	}
+
+	.theme-toggle .icon-moon {
+		display: block;
+	}
+
+	body.dark-mode .theme-toggle .icon-moon {
+		display: none;
+	}
+
+	body.dark-mode .theme-toggle .icon-sun {
+		display: block;
+	}
+
+	.theme-toggle:hover {
+		border-color: var(--hover-accent);
+		background: var(--hover-accent);
+		color: #ffffff;
+		transform: rotate(20deg) scale(1.1);
+		box-shadow: 0 0 14px var(--hover-glow);
+	}
+
+	.theme-toggle:active {
+		transform: scale(0.9) rotate(-10deg);
+	}
+
+	@media (max-width: 720px) {
+		.nav-links a {
+			display: none;
+		}
+	}
+</style>

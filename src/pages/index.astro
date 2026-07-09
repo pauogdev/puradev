@@ -1,17 +1,30 @@
 ---
+import Layout from "../layouts/Layout.astro"
 
+const lorem = [
+	"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed dolor nisl, dapibus ut elit vel, pulvinar porttitor libero. Praesent a quam lorem. Nunc lacinia nunc sodales sapien porttitor porttitor. Vestibulum ullamcorper iaculis efficitur. Fusce fermentum porttitor dolor. Nulla in mollis mauris. Sed sollicitudin feugiat leo eu tincidunt. Aliquam erat volutpat. Curabitur dignissim justo et mauris ultricies cursus a sit amet tortor. Praesent ac dui at est interdum cursus ac id eros. Sed imperdiet sapien et bibendum pretium. Aliquam sed placerat nibh. Maecenas leo dolor, pretium vel tellus vel, accumsan laoreet mauris.",
+	"Nullam vitae viverra risus. Suspendisse purus nunc, scelerisque eget aliquet vitae, blandit ac orci. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque eget enim neque. Proin et massa ac nulla posuere vestibulum. Nulla eget auctor nunc. Sed varius faucibus ligula, nec aliquam urna sollicitudin nec. Aliquam sed orci sit amet justo molestie bibendum. Suspendisse quis euismod ante. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.",
+	"Curabitur sit amet nisl sit amet ligula congue sodales ac et mauris. Morbi ac eros mi. Aliquam semper, nisi sed ullamcorper vehicula, purus nulla placerat lectus, vel venenatis massa augue sit amet ex. Vivamus tortor nunc, condimentum dignissim urna vel, imperdiet pretium metus. Duis non condimentum orci. Sed non quam quis odio malesuada pellentesque tincidunt et odio. Duis interdum leo rhoncus nisl euismod, vel egestas lorem aliquet.",
+	"Sed fringilla, nisi nec consequat bibendum, ex ligula ultrices dolor, sed suscipit metus lectus at diam. Sed molestie magna vitae viverra vestibulum. In vestibulum sem eu tellus scelerisque, et maximus neque commodo. Nulla quis orci tellus. Ut tempus aliquam leo at pellentesque. Praesent vel sem maximus, scelerisque lorem nec, gravida nisi. Nullam nec justo mattis, egestas ligula id, vestibulum elit.",
+	"Curabitur mauris sapien, convallis ut molestie ut, porttitor at velit. Donec ante est, tempor eu porta id, eleifend et ante. Integer hendrerit dui eget quam efficitur mollis. Ut ornare ex nunc, non auctor velit suscipit eget. Aenean faucibus fermentum suscipit. Suspendisse ac justo nec ipsum eleifend sollicitudin. In malesuada tempor massa sed ullamcorper.",
+	"Fusce consectetur, ex eget convallis vulputate, felis felis convallis ligula, vitae consequat sapien nulla sit amet velit. Integer lobortis posuere urna, sed hendrerit urna euismod sit amet. Curabitur dignissim nibh eget mi faucibus, at lacinia enim iaculis. Pellentesque vestibulum auctor nisl, ut dapibus orci pharetra vitae. Donec tristique dolor eu ex pharetra, non tempor augue blandit.",
+];
+
+const sections = [
+	{ id: "casos", title: "Casos" },
+	{ id: "demos", title: "Demos" },
+	{ id: "servicios", title: "Servicios" },
+	{ id: "contenido", title: "Contenido" },
+	{ id: "sobre-mi", title: "Sobre mí" },
+	{ id: "contacto", title: "Contacto" },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Pura Dev | Migraciones Java, APIs & Android">
+	{sections.map((section, i) => (
+		<section id={section.id} style="min-height: 100vh; padding: 80px 10%;">
+			<h2>{section.title}</h2>
+			<p>{lorem[i]}</p>
+		</section>
+	))}
+</Layout>
