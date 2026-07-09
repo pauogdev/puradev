@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "@fontsource/fira-sans/400.css";
 @import "@fontsource/fira-sans/700.css";
+@import "@fontsource/google-sans/500.css";
+@import "@fontsource/google-sans/700.css";
 
 :root {
   --dark: #ffffff;
