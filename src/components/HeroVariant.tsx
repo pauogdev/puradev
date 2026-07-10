@@ -26,7 +26,7 @@ const VARIANTS: Variant[] = [
         imageDarkWide: '/images/hero-java-dark-wide.webp',
         scrollLabel: 'JAVA',
         title: 'Moderniza tu stack Java sin frenar el negocio',
-        subtitle: 'Migraciones de versión (8 → 17/21) con cero downtime y código más mantenible.',
+        subtitle: 'Migraciones de versión (8 → 17/21) con cero downtime y menos mantenimiento.',
         ctaPrimary: { label: 'Reservar consultoría', href: '#contacto' },
         ctaSecondary: { label: 'Ver casos de Java', href: '#casos' },
     },
@@ -37,20 +37,20 @@ const VARIANTS: Variant[] = [
         imageWide: '/images/hero-android-wide.webp',
         imageDarkWide: '/images/hero-android-dark-wide.webp',
         scrollLabel: 'ANDROID',
-        title: 'Migro tus apps Android de Java a Kotlin',
-        subtitle: 'Código más legible, menos crashes y mejor experiencia para el usuario final.',
+        title: 'Apps Android que escalan con tu negocio',
+        subtitle: 'Código limpio, arquitectura desacoplada y despliegues sin sorpresas para apps de alto tráfico.',
         ctaPrimary: { label: 'Reservar consultoría', href: '#contacto' },
         ctaSecondary: { label: 'Ver casos de Android', href: '#casos' },
     },
     {
         key: 'go',
         // No existe variante clara para modo claro: se reutiliza la misma imagen en ambos temas.
-        image: '/images/hero-go-dark.webp',
+        image: '/images/hero-go.webp',
         imageDark: '/images/hero-go-dark.webp',
-        imageWide: '/images/hero-go-dark-wide.webp',
+        imageWide: '/images/hero-go-wide.webp',
         imageDarkWide: '/images/hero-go-dark-wide.webp',
         scrollLabel: 'GO',
-        title: 'Construyo APIs en Go/Spring que aguantan carga real',
+        title: 'Construimos tu APIs en Go/Spring que aguantan carga real',
         subtitle: 'Menor latencia, menos memoria y despliegues sin sorpresas.',
         ctaPrimary: { label: 'Reservar consultoría', href: '#contacto' },
         ctaSecondary: { label: 'Ver casos de API', href: '#casos' },
@@ -205,7 +205,7 @@ export default function HeroVariant() {
         .hero-root {
           display: flex;
           flex-direction: column;
-          font-family: 'Google Sans', 'Segoe UI', Roboto, sans-serif;
+          font-family: "Google Sans", sans-serif;
         }
 
         /* --- Bloque visual --- */
@@ -247,11 +247,11 @@ export default function HeroVariant() {
           display: flex;
           align-items: center;
           gap: 20px;
-          margin-bottom: 6%;
+          margin-bottom: 2%;
           padding: 8px 16px;
-          color: #ffffff;
+          color: var(--accent-alt);
           text-decoration: none;
-          font-weight: 500;
+          font-weight: 700;          
           font-size: clamp(1.5rem, 0.78rem + 0.35vw, 1.1rem);
           line-height: 1.5;
           text-align: center;
@@ -260,12 +260,13 @@ export default function HeroVariant() {
           opacity: 0.95;
           background: transparent;
           transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
-          width: 5%
+          width: 7%;
+          justify-content: center;
         }
         .hero-scroll-cta:hover {
           opacity: 1;
           transform: translateY(4px);
-          background: var(--color-green-500);
+          background: var(--color-slate-100);
           border-color: var(--color-slate-800);
         }
         .hero-scroll-icon {
